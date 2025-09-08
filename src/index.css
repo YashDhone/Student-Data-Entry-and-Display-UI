@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --- Custom tweaks for a bit more "polish" --- */
+
+/* Give the whole app a nice font and smoother transitions */
+html {
+  font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-gradient-to-b from-blue-50 to-gray-100;
+  color: #1f2937; /* Tailwind gray-800 */
+  background-color: antiquewhite
+}
+
+/* Make form inputs slightly nicer */
+input[type="text"],
+input[type="number"],
+select {
+  @apply rounded-lg border border-gray-300 shadow-sm;
+  @apply focus:ring-2 focus:ring-blue-400 focus:border-blue-400 outline-none;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+/* Buttons general style */
+button {
+  font-weight: 500;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+button:active {
+  transform: scale(0.97);
+}
+
+/* Table hover effect */
+table tbody tr:hover td {
+  background-color: rgba(59, 130, 246, 0.05); /* light blue */
+}
+
+/* Modal background blur */
+.fixed.inset-0.bg-black.bg-opacity-40 {
+  backdrop-filter: blur(2px);
+}
